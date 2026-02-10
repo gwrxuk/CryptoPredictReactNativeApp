@@ -69,9 +69,95 @@ A Rust API runs in Docker alongside the app:
 docker compose up --build
 ```
 
-API: http://localhost:3010/api (markets, orders, positions)
+### API Tech Stack
 
-The app uses this by default. See `api/README.md` for details.
+- **Rust** (2021 edition)
+- **Axum** (0.7) – Web framework with JSON support
+- **Tokio** – Async runtime
+- **Serde** / **serde_json** – JSON serialization
+- **tower-http** – CORS middleware
+- **Chrono** – Date/time (RFC 3339)
+- **Docker** – Containerized deployment
+
+Base URL: `http://localhost:3010/api`
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/markets` | List all markets |
+| GET | `/api/markets/:id` | Get a single market by ID |
+| POST | `/api/orders` | Place an order |
+| GET | `/api/positions` | List positions (optional `?wallet=...`) |
+
+### Request / Response
+
+**GET /api/markets** – Returns an array of markets:
+
+```json
+[
+  {
+    "id": "1",
+    "question": "Will BTC exceed $100,000 by end of 2025?",
+    "yesPrice": 0.67,
+    "noPrice": 0.33,
+    "volume": 2450000,
+    "liquidity": 180000,
+    "endDate": "2025-12-31T23:59:59Z",
+    "status": "active",
+    "category": "Crypto",
+    "outcomePrices": { "yes": 0.67, "no": 0.33 }
+  }
+]
+```
+
+**GET /api/markets/:id** – Same shape as a single market. Returns 404 if not found.
+
+**POST /api/orders** – Place an order:
+
+```json
+// Request body
+{
+  "marketId": "1",
+  "side": "yes",
+  "price": 0.65,
+  "size": 10
+}
+
+// Response
+{
+  "id": "ord_1234567890",
+  "marketId": "1",
+  "side": "yes",
+  "outcome": "yes",
+  "price": 0.65,
+  "size": 10,
+  "filledSize": 10,
+  "status": "filled",
+  "createdAt": "2025-02-10T12:00:00Z"
+}
+```
+
+**GET /api/positions** – Returns an array of positions:
+
+```json
+[
+  {
+    "id": "p_1234567890",
+    "marketId": "1",
+    "marketQuestion": "Will BTC exceed $100,000 by end of 2025?",
+    "side": "yes",
+    "avgPrice": 0.65,
+    "size": 10,
+    "currentPrice": 0.67,
+    "pnl": 0.2,
+    "pnlPercent": 3.08,
+    "createdAt": "2025-02-10T12:00:00Z"
+  }
+]
+```
+
+The Rust API uses in-memory mock data. The app prefers live data from the Polymarket Gamma API and falls back to this API when Polymarket is unavailable. See `api/README.md` for more.
 
 ## Backend (Moltbot Builder - alternative)
 
