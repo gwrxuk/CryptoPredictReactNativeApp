@@ -1,6 +1,6 @@
 # Crypto Predict
 
-A React Native cryptocurrency prediction market app (Polymarket-style) built with Expo. Trade on crypto and macro outcomes with real-time data, polished UI, and Web3-ready architecture.
+A React Native cryptocurrency prediction market app (Polymarket-style) built with Expo. Trade on crypto and macro outcomes with real-time data from Polymarket, a Rust API backend, polished UI, and Web3-ready architecture.
 
 ## Features
 
