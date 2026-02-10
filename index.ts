@@ -1,3 +1,5 @@
+import './polyfills'; // Must be first - process.argv for Node libs
+import 'react-native-get-random-values'; // For ethers crypto
 import { registerRootComponent } from 'expo';
 
 import App from './App';

@@ -1,0 +1,50 @@
+{
+  "title": "Build endpoint: POST /api/orders - Place prediction market order",
+  "spec": {
+    "method": "POST",
+    "path": "/api/orders",
+    "description": "Place a buy order for Yes or No outcome on a prediction market.",
+    "requestSchema": {
+      "type": "object",
+      "properties": {
+        "marketId": { "type": "string" },
+        "side": { "type": "string", "enum": ["yes", "no"] },
+        "price": { "type": "number", "minimum": 0, "maximum": 1 },
+        "size": { "type": "number", "minimum": 0 }
+      },
+      "required": ["marketId", "side", "price", "size"]
+    },
+    "responseSchema": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "marketId": { "type": "string" },
+        "side": { "type": "string" },
+        "outcome": { "type": "string" },
+        "price": { "type": "number" },
+        "size": { "type": "number" },
+        "filledSize": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "filled", "partial", "cancelled"] },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "sampleRequest": {
+      "marketId": "1",
+      "side": "yes",
+      "price": 0.67,
+      "size": 100
+    },
+    "sampleResponse": {
+      "id": "ord_123",
+      "marketId": "1",
+      "side": "yes",
+      "outcome": "yes",
+      "price": 0.67,
+      "size": 100,
+      "filledSize": 100,
+      "status": "filled",
+      "createdAt": "2025-02-10T00:00:00Z"
+    }
+  },
+  "requestedBy": "crypto-predict-app"
+}

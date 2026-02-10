@@ -1,0 +1,42 @@
+{
+  "title": "Build endpoint: GET /api/positions - List user positions",
+  "spec": {
+    "method": "GET",
+    "path": "/api/positions",
+    "description": "Returns user's open positions across prediction markets. Optional query: ?wallet=0x... for wallet-filtered positions.",
+    "responseSchema": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "marketId": { "type": "string" },
+          "marketQuestion": { "type": "string" },
+          "side": { "type": "string", "enum": ["yes", "no"] },
+          "avgPrice": { "type": "number" },
+          "size": { "type": "number" },
+          "currentPrice": { "type": "number" },
+          "pnl": { "type": "number" },
+          "pnlPercent": { "type": "number" },
+          "createdAt": { "type": "string" }
+        },
+        "required": ["id", "marketId", "marketQuestion", "side", "avgPrice", "size", "currentPrice", "pnl", "pnlPercent", "createdAt"]
+      }
+    },
+    "sampleResponse": [
+      {
+        "id": "p1",
+        "marketId": "1",
+        "marketQuestion": "Will BTC exceed $100,000 by end of 2025?",
+        "side": "yes",
+        "avgPrice": 0.62,
+        "size": 100,
+        "currentPrice": 0.67,
+        "pnl": 5,
+        "pnlPercent": 8.06,
+        "createdAt": "2025-02-10T00:00:00Z"
+      }
+    ]
+  },
+  "requestedBy": "crypto-predict-app"
+}

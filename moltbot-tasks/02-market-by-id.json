@@ -1,0 +1,41 @@
+{
+  "title": "Build endpoint: GET /api/markets/:id - Get single market by ID",
+  "spec": {
+    "method": "GET",
+    "path": "/api/markets/:id",
+    "pathParams": ["id"],
+    "description": "Returns a single prediction market by ID.",
+    "responseSchema": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "description": { "type": "string" },
+        "yesPrice": { "type": "number" },
+        "noPrice": { "type": "number" },
+        "volume": { "type": "number" },
+        "liquidity": { "type": "number" },
+        "endDate": { "type": "string" },
+        "status": { "type": "string" },
+        "category": { "type": "string" },
+        "outcomePrices": {
+          "type": "object",
+          "properties": { "yes": { "type": "number" }, "no": { "type": "number" } }
+        }
+      }
+    },
+    "sampleResponse": {
+      "id": "1",
+      "question": "Will BTC exceed $100,000 by end of 2025?",
+      "yesPrice": 0.67,
+      "noPrice": 0.33,
+      "volume": 2450000,
+      "liquidity": 180000,
+      "endDate": "2025-12-31T23:59:59Z",
+      "status": "active",
+      "category": "Crypto",
+      "outcomePrices": { "yes": 0.67, "no": 0.33 }
+    }
+  },
+  "requestedBy": "crypto-predict-app"
+}
